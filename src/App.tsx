@@ -65,6 +65,7 @@ export default function App() {
             recipientName={name}
             message={giftConfig.message}
             signature={giftConfig.signature}
+            signatureNote={giftConfig.signatureNote}
             onContinue={() => setStage('final')}
           />
         )}

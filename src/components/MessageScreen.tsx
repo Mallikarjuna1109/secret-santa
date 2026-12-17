@@ -6,10 +6,11 @@ interface MessageScreenProps {
   recipientName: string;
   message: string[];
   signature: string;
+  signatureNote?: string;
   onContinue: () => void;
 }
 
-export function MessageScreen({ recipientName, message, signature, onContinue }: MessageScreenProps) {
+export function MessageScreen({ recipientName, message, signature, signatureNote, onContinue }: MessageScreenProps) {
   return (
     <section className="flex w-full max-w-lg flex-col items-center [perspective:1200px]">
       <Confetti />
@@ -26,7 +27,7 @@ export function MessageScreen({ recipientName, message, signature, onContinue }:
         <Sparkle className="-left-3 bottom-10" size={16} delay="1.3s" />
 
         <h2 className="text-center font-display text-4xl font-semibold leading-tight text-wine-700 sm:text-5xl">
-          Hey {recipientName}! <span className="text-[0.8em]">🎅</span>
+          Hey {recipientName}!
         </h2>
         <div className="mx-auto mt-4 h-px w-16 bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
 
@@ -44,6 +45,14 @@ export function MessageScreen({ recipientName, message, signature, onContinue }:
         >
           — {signature}
         </p>
+        {signatureNote && (
+          <p
+            className="fade-up mt-1 text-center font-display text-base italic text-pine-700/70"
+            style={{ '--delay': `${0.9 + message.length * 0.35}s` } as React.CSSProperties}
+          >
+            ({signatureNote})
+          </p>
+        )}
       </article>
 
       <button

@@ -12,14 +12,17 @@
 const env = import.meta.env;
 
 export const giftConfig = {
-  /** Shown as "Hey {recipientName}! 🎅" and on the gift card. */
+  /** Shown as "Hey {recipientName}!" and on the gift card. */
   recipientName: env.VITE_RECIPIENT_NAME || 'Ajay Chary',
 
   /** Where "Claim Your Gift 🎁" takes them. Opens in a new tab. */
   claimUrl: env.VITE_CLAIM_URL || 'https://www.amazon.in/g/SAL8TRU3HQ3F6KPC?ref=apv_typ',
 
   /** Sign-off at the bottom of the letter. */
-  signature: 'Your Secret Santa 🎅🎁',
+  signature: 'Your Secret Santa',
+
+  /** Optional small line under the signature. Leave empty to hide it. */
+  signatureNote: 'the one with the unfinished Royal Enfield mission',
 
   /** Label printed on the gift card illustration. */
   giftCardBrand: 'Amazon Pay',
@@ -30,9 +33,11 @@ export const giftConfig = {
 
   /** The personal message, one string per paragraph. */
   message: [
-    'Your Secret Santa has been keeping a little surprise for you!',
-    "I had my eye on a pair of Royal Enfield mirrors for you, but that plan didn't quite make it to the finish line. 😅 So here's a little voucher instead. Go pick out the perfect pair for your ride!",
-    'Wishing you a very Merry Christmas and a brilliant year ahead! 🎄',
+    'Ho Ho Ho! Your Secret Santa has arrived with a little surprise!',
+    "I actually had something much cooler planned for you: a pair of Royal Enfield mirrors. I could already picture you cruising around with a fresh look, checking yourself out at every signal.",
+    "Sadly, my master plan didn't work out. The mirrors got away, but your gift didn't! So here's an Amazon voucher instead.",
+    "Now don't waste it on something boring. Go get yourself those mirrors (or something even better). Consider it my contribution to making your ride look a little more badass.",
+    'Merry Christmas, Ajay! Keep riding, keep smiling and keep being awesome. Have an amazing year ahead!',
   ],
 
   year: new Date().getFullYear(),
